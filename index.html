@@ -3,108 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Razi Ammari | Cybersecurity & Cloud Security</title>
-  <meta name="description" content="Razi Ammari - cybersecurity and cloud security portfolio: SOC home lab, threat detection, bug bounty recon and cloud deployment.">
+  <title>Launching Your First Website in 30 Minutes | Razi Ammari</title>
+  <meta name="description" content="A step-by-step guide to putting a website live in the cloud for free with GitHub Pages, written and deployed by Razi Ammari.">
   <style>
-    :root {
-      --bg: #0b1120;
-      --card: #111a2e;
-      --line: #1f2b45;
-      --text: #e5e9f0;
-      --muted: #94a3b8;
-      --accent: #22d3ee;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-    header { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
-    .tag { color: var(--accent); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-    h1 { font-size: clamp(32px, 6vw, 48px); margin: 8px 0 12px; }
-    header p { color: var(--muted); max-width: 620px; }
-    .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block; padding: 10px 18px; border-radius: 8px;
-      border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 600;
-    }
-    .btn.primary { background: var(--accent); color: var(--bg); }
-    section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-    h2 { font-size: 22px; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-    .card h3 { font-size: 17px; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 15px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #0e2a35; color: var(--accent); }
-    ul.skills { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-    ul.skills li { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 15px; }
-    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
-    a { color: var(--accent); }
+    :root { --bg:#0b1120; --card:#111a2e; --line:#1f2b45; --text:#e5e9f0; --muted:#94a3b8; --accent:#22d3ee; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:820px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:clamp(30px,6vw,46px); line-height:1.15; margin:10px 0 14px; }
+    header p { color:var(--muted); max-width:640px; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .pill { font-size:13px; padding:4px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); }
+    section { padding:40px 0; border-bottom:1px solid var(--line); }
+    h2 { font-size:22px; margin-bottom:16px; }
+    h3 { font-size:17px; margin-bottom:6px; }
+    p, li { color:var(--muted); }
+    .step { display:flex; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+    .num { flex:0 0 36px; height:36px; border-radius:50%; background:var(--accent); color:var(--bg); font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .time { font-size:12px; color:var(--accent); margin-left:6px; }
+    ul { padding-left:20px; }
+    code { background:#0e2a35; color:var(--accent); padding:1px 6px; border-radius:4px; font-size:14px; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; font-size:15px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); }
+    th { color:var(--text); }
+    td { color:var(--muted); }
+    a { color:var(--accent); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="tag">Cybersecurity &middot; Cloud Security</div>
-      <h1>Razi Ammari</h1>
-      <p>I build and defend systems. My focus is security monitoring, threat detection and running applications safely in the cloud: from SOC home labs to deploying and hardening websites.</p>
-      <div class="links">
-        <a class="btn primary" href="https://github.com/Razi-Ammari">GitHub</a>
-        <a class="btn" href="mailto:raziammari800@gmail.com">Email me</a>
+      <div class="tag">Cloud Security Internship &middot; NEXLEVR &middot; Task 1</div>
+      <h1>Launching Your First Website in 30 Minutes</h1>
+      <p>A beginner-friendly, step-by-step guide to putting a website live in the cloud for free, with HTTPS, using GitHub Pages. This page is itself the result: I built it and deployed it by following exactly these steps.</p>
+      <div class="meta">
+        <span class="pill">Time: ~30 min</span>
+        <span class="pill">Cost: free</span>
+        <span class="pill">Host: GitHub Pages</span>
+        <span class="pill">Level: beginner</span>
       </div>
     </header>
 
     <section>
-      <h2>Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>SOC Home Lab</h3>
-          <p>A home Security Operations Center to collect Windows logs, detect simulated attacks and investigate alerts.</p>
-          <div class="chips"><span class="chip">Splunk</span><span class="chip">Sysmon</span><span class="chip">Detection</span></div>
-        </div>
-        <div class="card">
-          <h3>Bug Bounty Recon</h3>
-          <p>Reconnaissance and subdomain enumeration on public bug bounty programs, following each program's rules and scope.</p>
-          <div class="chips"><span class="chip">Kali Linux</span><span class="chip">Recon</span><span class="chip">HackerOne</span></div>
-        </div>
-        <div class="card">
-          <h3>Cloud Deployment</h3>
-          <p>This website: built from scratch and deployed on GitHub Pages with HTTPS, as part of my Cloud Security internship at NEXLEVR.</p>
-          <div class="chips"><span class="chip">GitHub Pages</span><span class="chip">HTTPS</span><span class="chip">DNS</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Skills</h2>
-      <ul class="skills">
-        <li>SIEM (Splunk)</li>
-        <li>Windows logging (Sysmon)</li>
-        <li>Threat detection</li>
-        <li>Linux &amp; Kali</li>
-        <li>Reconnaissance</li>
-        <li>Cloud hosting &amp; deployment</li>
-        <li>Git &amp; GitHub</li>
-        <li>Python</li>
+      <h2>What you need</h2>
+      <ul>
+        <li>A free GitHub account (github.com)</li>
+        <li>A web browser</li>
+        <li>One HTML file, named <code>index.html</code> (any simple page works)</li>
       </ul>
     </section>
 
     <section>
-      <h2>Experience</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Cloud Security Intern &middot; NEXLEVR</h3>
-          <p>Dec 2026 &middot; Remote. Deploying, optimising and securing websites in the cloud.</p>
-        </div>
-      </div>
+      <h2>The steps</h2>
+
+      <div class="step"><div class="num">1</div><div>
+        <h3>Prepare your page <span class="time">5 min</span></h3>
+        <p>Create a file called <code>index.html</code>. The name matters: web servers open <code>index.html</code> automatically when someone visits your address. Keep everything (HTML and CSS) in this one file for a first site, then double-click it to preview it in your browser.</p>
+      </div></div>
+
+      <div class="step"><div class="num">2</div><div>
+        <h3>Create a repository <span class="time">3 min</span></h3>
+        <p>On GitHub, click <b>+</b> &rarr; <b>New repository</b>. Give it a short name in lowercase with dashes (I used <code>first-cloud-website</code>), choose <b>Public</b> (required for free GitHub Pages) and click <b>Create repository</b>.</p>
+        <p>Tip: a repository named <code>yourusername.github.io</code> becomes your main site at <code>https://yourusername.github.io</code>. Any other name is published under it, e.g. <code>https://yourusername.github.io/first-cloud-website/</code>.</p>
+      </div></div>
+
+      <div class="step"><div class="num">3</div><div>
+        <h3>Upload your file <span class="time">3 min</span></h3>
+        <p>On the empty repository page, click <b>uploading an existing file</b>, drag in <code>index.html</code>, write a short message such as "Add first website" and click <b>Commit changes</b>.</p>
+      </div></div>
+
+      <div class="step"><div class="num">4</div><div>
+        <h3>Turn on GitHub Pages <span class="time">2 min</span></h3>
+        <p>Go to <b>Settings</b> &rarr; <b>Pages</b>. Under <b>Build and deployment</b>, set Source to <b>Deploy from a branch</b>, Branch to <b>main</b> and folder to <b>/ (root)</b>, then click <b>Save</b>.</p>
+      </div></div>
+
+      <div class="step"><div class="num">5</div><div>
+        <h3>Wait for the deploy <span class="time">1&ndash;3 min</span></h3>
+        <p>GitHub builds and publishes the site automatically. You can watch it in the <b>Actions</b> tab ("pages build and deployment"). When it turns green, the Pages screen shows <b>Your site is live at&hellip;</b></p>
+      </div></div>
+
+      <div class="step"><div class="num">6</div><div>
+        <h3>Check it like a user <span class="time">5 min</span></h3>
+        <ul>
+          <li>Open the link: the padlock shows HTTPS is on (GitHub provides the certificate for free; tick <b>Enforce HTTPS</b> in Settings &rarr; Pages).</li>
+          <li>Open it on your phone to check the layout.</li>
+          <li>Run it through <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> to get a first speed score.</li>
+        </ul>
+      </div></div>
+
+      <div class="step"><div class="num">7</div><div>
+        <h3>Update it any time <span class="time">2 min</span></h3>
+        <p>Edit <code>index.html</code> on GitHub (pencil icon) or upload a new version and commit. Every commit redeploys the site automatically within a minute or two.</p>
+      </div></div>
+
+      <div class="step"><div class="num">8</div><div>
+        <h3>Optional: use a custom domain <span class="time">10 min</span></h3>
+        <p>If you own a domain, add it in Settings &rarr; Pages &rarr; <b>Custom domain</b>. At your domain registrar, create a <code>CNAME</code> record for <code>www</code> pointing to <code>yourusername.github.io</code> (or GitHub's four <code>A</code> records for the root domain). DNS changes can take up to a few hours. Without a domain, the free <code>github.io</code> address works fine.</p>
+      </div></div>
+    </section>
+
+    <section>
+      <h2>Free hosting options compared</h2>
+      <table>
+        <tr><th>Host</th><th>Best for</th><th>Notes</th></tr>
+        <tr><td>GitHub Pages</td><td>Static sites, portfolios, docs</td><td>Free HTTPS, deploys on every commit, public repo needed on the free plan</td></tr>
+        <tr><td>Netlify</td><td>Static sites with forms</td><td>Drag-and-drop deploy, preview links, free tier</td></tr>
+        <tr><td>Vercel</td><td>Next.js / React apps</td><td>Connects to GitHub, preview deploy per change, free hobby tier</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Security basics from day one</h2>
+      <ul>
+        <li>Never commit passwords, API keys or <code>.env</code> files: a public repository is visible to everyone.</li>
+        <li>Keep HTTPS enforced.</li>
+        <li>Turn on two-factor authentication on your GitHub account: whoever controls the account controls the site.</li>
+        <li>Your repository history is a free backup and lets you roll back any change.</li>
+      </ul>
     </section>
 
     <footer>
-      &copy; 2026 Razi Ammari &middot; Hosted on GitHub Pages
+      Written and deployed by Razi Ammari as part of the NEXLEVR Cloud Security internship (December 2026).
+      &middot; <a href="https://razi-ammari.github.io">My portfolio</a>
+      &middot; <a href="https://github.com/Razi-Ammari">GitHub</a>
     </footer>
   </div>
 </body>
