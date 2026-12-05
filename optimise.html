@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimising My Portfolio: 10 Fixes, Before and After | Razi Ammari</title>
+  <meta name="description" content="A real Lighthouse optimisation of a live portfolio: images, fonts, scripts, accessibility and caching, with before and after scores.">
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --line:#1f2b45; --text:#e5e9f0; --muted:#94a3b8; --accent:#22d3ee; --good:#22c55e; --mid:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:clamp(28px,5.5vw,44px); line-height:1.15; margin:10px 0 14px; }
+    header p { color:var(--muted); max-width:700px; }
+    section { padding:44px 0; border-bottom:1px solid var(--line); }
+    h2 { font-size:22px; margin-bottom:8px; }
+    .sub { color:var(--muted); margin-bottom:22px; }
+    p, li { color:var(--muted); }
+    b { color:var(--text); }
+    ul { padding-left:20px; } li { margin:6px 0; }
+    .big { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    .stat .n { font-size:34px; font-weight:800; color:var(--good); line-height:1.1; }
+    .stat .l { font-size:14px; color:var(--muted); margin-top:6px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { text-align:left; padding:10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--text); }
+    td { color:var(--muted); }
+    td.up { color:var(--good); font-weight:600; }
+    .scroll { overflow-x:auto; }
+    .fix { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--good); border-radius:10px; padding:14px 18px; margin-bottom:12px; }
+    .fix h3 { font-size:16px; color:var(--text); margin-bottom:4px; }
+    .fix .cat { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+    .fix.limit { border-left-color:var(--mid); }
+    .src { font-size:13px; margin-top:6px; }
+    code { background:#0e2a35; color:var(--accent); padding:1px 6px; border-radius:4px; font-size:14px; }
+    a { color:var(--accent); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">Cloud Hosting Guide &middot; Part 4</div>
+      <h1>Optimising My Portfolio: 10 Fixes, Before and After</h1>
+      <p>I ran Lighthouse on my live portfolio, <a href="https://razi-ammari.github.io">razi-ammari.github.io</a>, fixed the top issues across images, fonts, scripts, accessibility and caching, deployed the changes on GitHub Pages and measured again.</p>
+    </header>
+    <main>
+
+    <section>
+      <h2>The result</h2>
+      <p class="sub">PageSpeed Insights (Lighthouse 13.6), 5 December 2026, same page before and after.</p>
+      <div class="big">
+        <div class="stat"><div class="n">&minus;84%</div><div class="l">certificate image weight: 1,222 KB &rarr; 204 KB</div></div>
+        <div class="stat"><div class="n">1.5 s &rarr; 0.8 s</div><div class="l">mobile Largest Contentful Paint (main content visible)</div></div>
+        <div class="stat"><div class="n">96 &rarr; 100</div><div class="l">accessibility score, mobile and desktop</div></div>
+        <div class="stat"><div class="n">710 &rarr; 0 ms</div><div class="l">render-blocking requests flagged on mobile</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Before and after scores</h2>
+      <div class="scroll">
+      <table>
+        <tr><th>Measure</th><th>Mobile before</th><th>Mobile after</th><th>Desktop before</th><th>Desktop after</th></tr>
+        <tr><td>Performance</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+        <tr><td>Accessibility</td><td>96</td><td class="up">100</td><td>96</td><td class="up">100</td></tr>
+        <tr><td>Best practices</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+        <tr><td>SEO</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+        <tr><td>First Contentful Paint</td><td>1.5 s</td><td class="up">0.8 s</td><td>0.4 s</td><td class="up">0.2 s</td></tr>
+        <tr><td>Largest Contentful Paint</td><td>1.5 s</td><td class="up">0.8 s</td><td>0.4 s</td><td class="up">0.2 s</td></tr>
+        <tr><td>Speed Index</td><td>1.5 s</td><td class="up">0.8 s</td><td>0.4 s</td><td class="up">0.3 s</td></tr>
+        <tr><td>Total Blocking Time</td><td>0 ms</td><td>0 ms</td><td>0 ms</td><td>0 ms</td></tr>
+        <tr><td>Render-blocking savings flagged</td><td>710 ms</td><td class="up">none</td><td>170 ms</td><td class="up">none</td></tr>
+      </table>
+      </div>
+      <p class="sub" style="margin-top:14px">The performance score was already 100, so the gains show in the loading times and in the bytes saved: the main content now appears almost twice as fast on a slow phone connection.</p>
+    </section>
+
+    <section>
+      <h2>The 10 fixes</h2>
+
+      <div class="fix"><div class="cat">Images</div><h3>1. Resized certificate images to the size actually shown</h3>
+        <p>16 certificate thumbnails are displayed at 307&times;231 px but were stored up to 1150 px wide. I resized them to 640 px wide (about 2&times; the display size, so they stay sharp on high-density phone screens).</p>
+        <p class="src">Reference: web.dev Learn Performance, "Image performance".</p></div>
+
+      <div class="fix"><div class="cat">Images</div><h3>2. Converted them to WebP</h3>
+        <p>JPEG and PNG screenshots became WebP at quality 80: 1,222 KB &rarr; 204 KB in total. The heaviest file went from 264 KB to 15 KB.</p>
+        <p class="src">Reference: web.dev, "Use WebP images". The original full-size files are kept for the "View certificate" links.</p></div>
+
+      <div class="fix"><div class="cat">Images</div><h3>3. Clean, consistent file names</h3>
+        <p>Names with spaces (served as <code>%20</code>) and a typo ("Kuberntes") became lowercase, hyphenated names such as <code>thm-soc-level-1-certification.webp</code>.</p></div>
+
+      <div class="fix"><div class="cat">Images</div><h3>4. Explicit width and height on every image</h3>
+        <p>The browser can now reserve the right space before each image downloads, so cards don't jump while the page loads.</p>
+        <p class="src">Reference: web.dev, "Optimize Cumulative Layout Shift"; MDN, <code>&lt;img&gt;</code> width and height.</p></div>
+
+      <div class="fix"><div class="cat">Scripts</div><h3>5. Asynchronous image decoding</h3>
+        <p>Added <code>decoding="async"</code> (alongside the existing lazy loading) so decoding pictures never holds up the main thread.</p></div>
+
+      <div class="fix"><div class="cat">Fonts</div><h3>6. Web fonts no longer block the first paint</h3>
+        <p>The Google Fonts stylesheet was render-blocking (710 ms flagged on mobile). It is now preloaded and applied when ready, with <code>font-display: swap</code> and a <code>&lt;noscript&gt;</code> fallback, so text appears immediately in a system font.</p>
+        <p class="src">Reference: web.dev Learn Performance, "Optimize web fonts" and "Render-blocking resources".</p></div>
+
+      <div class="fix"><div class="cat">Fonts</div><h3>7. Loaded only the font weights actually used</h3>
+        <p>The heading font requested weight 500, which no element used, but not weight 600, which the subtitle needed (so the browser was synthesising it). Now it loads 600&ndash;900 only: one useless download removed and the subtitle rendered with the real typeface.</p></div>
+
+      <div class="fix"><div class="cat">Accessibility</div><h3>8. Fixed low-contrast text</h3>
+        <p>A red label in the project diagram had a contrast ratio of 3.7:1 on its dark background, below the 4.5:1 minimum. A lighter red brings it to 5.7:1 with the same look.</p>
+        <p class="src">Reference: web.dev / MDN, colour contrast (WCAG AA).</p></div>
+
+      <div class="fix"><div class="cat">Accessibility</div><h3>9. Descriptive link names</h3>
+        <p>Many links shared the same text but went to different places ("View certificate" &times;16, "View code" &times;3, "report" &times;3, "LinkedIn" &times;2). Each now has an accessible name such as "View code for Vision X on GitHub", so screen-reader users know where every link goes.</p>
+        <p class="src">Reference: MDN, <code>aria-label</code>.</p></div>
+
+      <div class="fix"><div class="cat">Best practices</div><h3>10. Favicon and social preview tags</h3>
+        <p>The site had no favicon, so every visit triggered a failed request for one. I added a lightweight inline SVG icon, plus Open Graph and Twitter tags so the link shows a proper title, description and image when shared on LinkedIn.</p></div>
+
+      <div class="fix limit"><div class="cat">Caching</div><h3>Known limit: cache lifetime on GitHub Pages</h3>
+        <p>GitHub Pages serves every file with a fixed 10-minute cache (<code>Cache-Control: max-age=600</code>) and does not allow custom headers. The images are now 84% lighter, which reduces the cost of re-downloading them, but true long-term caching needs a CDN in front (for example Cloudflare) or a host with custom headers such as Netlify or Vercel.</p></div>
+    </section>
+
+    <section>
+      <h2>How I verified it</h2>
+      <ul>
+        <li>Tested the changed page locally in a headless browser first: no errors, all 16 images loading at the expected size, original certificates still reachable.</li>
+        <li>Uploaded the new images first and the updated page second, so the live site never pointed to missing files.</li>
+        <li>Re-ran PageSpeed Insights on mobile and desktop after GitHub Pages redeployed.</li>
+      </ul>
+    </section>
+
+    </main>
+    <footer>
+      Written by Razi Ammari &middot; December 2026
+      &middot; <a href="./">Part 1: Launching Your First Website</a>
+      &middot; <a href="hosting.html">Part 2: Cloud Hosting Explained</a>
+      &middot; <a href="speed.html">Part 3: Speed Up a Website</a>
+      &middot; <a href="https://razi-ammari.github.io">My portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
