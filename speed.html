@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speed Up a Website: 3 PageSpeed Audits Explained | Razi Ammari</title>
+  <meta name="description" content="Three real websites tested with Google PageSpeed Insights, with the top problems explained in plain language and concrete fixes for each.">
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --line:#1f2b45; --text:#e5e9f0; --muted:#94a3b8; --accent:#22d3ee;
+            --good:#22c55e; --mid:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:clamp(28px,5.5vw,44px); line-height:1.15; margin:10px 0 14px; }
+    header p { color:var(--muted); max-width:700px; }
+    section { padding:44px 0; border-bottom:1px solid var(--line); }
+    h2 { font-size:22px; margin-bottom:8px; }
+    h3 { font-size:18px; margin:18px 0 8px; }
+    .sub { color:var(--muted); margin-bottom:22px; }
+    p, li { color:var(--muted); }
+    ul { padding-left:20px; }
+    li { margin:6px 0; }
+    b, strong { color:var(--text); }
+    .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+    .card h3 { margin-top:0; }
+    .scores { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 6px; text-align:center; }
+    .ring { width:56px; height:56px; margin:0 auto 4px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px; border:4px solid; }
+    .g { color:var(--good); border-color:var(--good); } .m { color:var(--mid); border-color:var(--mid); } .r { color:var(--bad); border-color:var(--bad); }
+    .lbl { font-size:11px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--text); }
+    td { color:var(--muted); }
+    td.g, td.m, td.r { border:none; border-bottom:1px solid var(--line); font-weight:600; }
+    .scroll { overflow-x:auto; }
+    .issue { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--mid); border-radius:10px; padding:14px 18px; margin-bottom:12px; }
+    .issue.r { border-left-color:var(--bad); color:inherit; }
+    .issue.g { border-left-color:var(--good); color:inherit; }
+    .issue h4 { color:var(--text); font-size:16px; margin-bottom:4px; }
+    .issue p { margin:4px 0; }
+    .fix { color:var(--text); }
+    .fix::before { content:"Fix: "; color:var(--accent); font-weight:700; }
+    .glossary dt { color:var(--text); font-weight:600; margin-top:10px; }
+    .glossary dd { color:var(--muted); margin-left:0; }
+    .note { font-size:13px; color:var(--muted); margin-top:14px; }
+    code { background:#0e2a35; color:var(--accent); padding:1px 6px; border-radius:4px; font-size:14px; }
+    a { color:var(--accent); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">Cloud Hosting Guide &middot; Part 3</div>
+      <h1>Speed Up a Website: 3 PageSpeed Audits Explained</h1>
+      <p>I tested three real websites with Google PageSpeed Insights: a large e-commerce store, a personal portfolio and a lightweight guide page. Below are the scores, what the top problems actually mean in plain language, and how to fix each one.</p>
+    </header>
+    <main>
+
+    <section>
+      <h2>How I tested</h2>
+      <ul>
+        <li>Tool: <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> (Lighthouse 13.6), <b>mobile</b> test, which simulates a mid-range phone on a slow 4G connection.</li>
+        <li>Date: 5 December 2026. Scores change slightly from one run to the next, so treat them as a snapshot.</li>
+        <li>Each site gets four scores out of 100: Performance, Accessibility, Best Practices and SEO. 90&ndash;100 is good, 50&ndash;89 needs improvement, 0&ndash;49 is poor.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Results at a glance</h2>
+      <div class="grid3">
+        <div class="card">
+          <h3>1. Jumia Tunisia</h3>
+          <p>jumia.com.tn &middot; large e-commerce store</p>
+          <div class="scores">
+            <div><div class="ring m">74</div><div class="lbl">Performance</div></div>
+            <div><div class="ring m">68</div><div class="lbl">Accessibility</div></div>
+            <div><div class="ring g">100</div><div class="lbl">Best practices</div></div>
+            <div><div class="ring m">77</div><div class="lbl">SEO</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>2. My portfolio</h3>
+          <p>razi-ammari.github.io &middot; personal site</p>
+          <div class="scores">
+            <div><div class="ring g">100</div><div class="lbl">Performance</div></div>
+            <div><div class="ring g">96</div><div class="lbl">Accessibility</div></div>
+            <div><div class="ring g">100</div><div class="lbl">Best practices</div></div>
+            <div><div class="ring g">100</div><div class="lbl">SEO</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>3. My cloud guide</h3>
+          <p>razi-ammari.github.io/cloud-website &middot; one-page guide</p>
+          <div class="scores">
+            <div><div class="ring g">100</div><div class="lbl">Performance</div></div>
+            <div><div class="ring g">97</div><div class="lbl">Accessibility</div></div>
+            <div><div class="ring g">100</div><div class="lbl">Best practices</div></div>
+            <div><div class="ring g">100</div><div class="lbl">SEO</div></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Key loading times (mobile)</h3>
+      <div class="scroll">
+      <table>
+        <tr><th>Metric</th><th>What it measures</th><th>Jumia</th><th>Portfolio</th><th>Guide</th></tr>
+        <tr><td>First Contentful Paint</td><td>When the first text or image appears</td><td class="g">1.2 s</td><td class="g">1.5 s</td><td class="g">0.8 s</td></tr>
+        <tr><td>Largest Contentful Paint</td><td>When the main content (biggest image or text block) appears</td><td class="r">11.9 s</td><td class="g">1.5 s</td><td class="g">0.8 s</td></tr>
+        <tr><td>Speed Index</td><td>How quickly the page looks complete</td><td class="m">3.1 s</td><td class="g">1.5 s</td><td class="g">0.8 s</td></tr>
+        <tr><td>Total Blocking Time</td><td>How long the page is frozen and ignores taps</td><td class="g">80 ms</td><td class="g">0 ms</td><td class="g">0 ms</td></tr>
+        <tr><td>Cumulative Layout Shift</td><td>How much things jump around while loading</td><td class="g">0.016</td><td class="g">0.029</td><td class="g">0</td></tr>
+      </table>
+      </div>
+      <p class="note">Google's targets: Largest Contentful Paint under 2.5 s, Total Blocking Time under 200 ms, Layout Shift under 0.1.</p>
+    </section>
+
+    <section>
+      <h2>1. Jumia Tunisia: big images make shoppers wait</h2>
+      <p class="sub">The page starts drawing quickly (1.2 s), but the main banner takes almost 12 seconds to appear on a phone. That is the number that hurts sales: many shoppers leave before it loads.</p>
+
+      <div class="issue r">
+        <h4>Images are far too heavy (about 1.9 MB could be saved)</h4>
+        <p>The homepage downloads large banner and product photos that are bigger than a phone screen needs, often in older formats. On mobile data, that is like downloading a short video before you can see the deals.</p>
+        <p class="fix">Serve images in modern formats (WebP or AVIF), resize them to the size actually shown, use <code>srcset</code> so phones get smaller versions, and lazy-load images below the first screen.</p>
+      </div>
+      <div class="issue r">
+        <h4>The main banner is discovered late</h4>
+        <p>The browser only finds the big hero image after loading other files first, so the most important picture starts downloading last.</p>
+        <p class="fix">Make the hero image a normal <code>&lt;img&gt;</code> in the HTML, add <code>fetchpriority="high"</code> or a preload hint, and never lazy-load it.</p>
+      </div>
+      <div class="issue">
+        <h4>Files block the first paint (about 560 ms)</h4>
+        <p>Some CSS and JavaScript files must finish downloading before anything is drawn on screen.</p>
+        <p class="fix">Inline the small amount of CSS needed for the first screen, load the rest later, and add <code>defer</code> to scripts that are not needed immediately.</p>
+      </div>
+      <div class="issue">
+        <h4>Returning visitors re-download files (about 400 KB)</h4>
+        <p>Some files are told to expire quickly, so the browser downloads them again on the next visit instead of reusing them.</p>
+        <p class="fix">Set long <code>Cache-Control</code> lifetimes for static files (images, CSS, JS) and change the file name when the content changes.</p>
+      </div>
+      <div class="issue">
+        <h4>Accessibility and SEO gaps (scores 68 and 77)</h4>
+        <p>Some images have no description (<code>alt</code> text), some links and form fields have no readable name, the page does not declare its language, some text has low contrast, and some links cannot be followed by search engines.</p>
+        <p class="fix">Add <code>alt</code> text to product images, labels to form fields, <code>lang="fr"</code> on the <code>&lt;html&gt;</code> tag, descriptive link text instead of "click here", and real <code>&lt;a href&gt;</code> links for navigation. These help screen-reader users and Google at the same time.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. My portfolio: fast, with small polish left</h2>
+      <p class="sub">Main content appears in 1.5 s on a slow phone and the page never freezes. The remaining points are details.</p>
+
+      <div class="issue">
+        <h4>Render-blocking files (about 710 ms possible saving)</h4>
+        <p>Some CSS and font files are loaded before the page can be drawn. The page is still fast, but the first paint could happen earlier.</p>
+        <p class="fix">Inline the critical CSS for the first screen and load the rest afterwards; if web fonts are used, preconnect to the font server and use <code>font-display: swap</code>.</p>
+      </div>
+      <div class="issue">
+        <h4>Some text has low contrast</h4>
+        <p>A few light-grey labels on the dark background are hard to read, especially outdoors on a phone.</p>
+        <p class="fix">Lighten those text colours until they reach a contrast ratio of at least 4.5:1 (checkable in Chrome DevTools).</p>
+      </div>
+      <div class="issue">
+        <h4>Links with the same name go to different places</h4>
+        <p>Two or more links share the same text (for example "View code") but open different pages, which is confusing for screen-reader users who browse a list of links.</p>
+        <p class="fix">Make link text specific, or add an <code>aria-label</code> such as "View code for Vision X".</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. My cloud guide: the lightweight benchmark</h2>
+      <p class="sub">A single HTML file with inline CSS, no images, no fonts and no scripts: everything appears in 0.8 s.</p>
+
+      <div class="issue g">
+        <h4>Missing main landmark (fixed)</h4>
+        <p>The page had no <code>&lt;main&gt;</code> element, so screen readers could not jump straight to the content.</p>
+        <p class="fix">I wrapped the content of all three guide pages in <code>&lt;main&gt;</code>. One line of HTML, and keyboard and screen-reader users can skip directly to the content.</p>
+      </div>
+      <div class="issue">
+        <h4>Security headers (outside the score)</h4>
+        <p>PageSpeed suggests a Content Security Policy and HSTS rules. GitHub Pages does not let you set custom headers, so this is a hosting limit rather than a code problem.</p>
+        <p class="fix">For a site that needs them, put it behind a CDN such as Cloudflare or move to a host like Netlify or Vercel, which allow custom headers.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What the three audits teach</h2>
+      <ul>
+        <li><b>Images are usually the biggest problem.</b> The heaviest site lost most of its time on photos, not on code.</li>
+        <li><b>Less is faster.</b> The page with no images, fonts or scripts scored best without any tuning.</li>
+        <li><b>Speed and accessibility go together.</b> Alt text, labels and clear links help users and search engines at the same time.</li>
+        <li><b>Measure on mobile.</b> Desktop scores hide the slow-network experience most visitors actually have.</li>
+      </ul>
+      <dl class="glossary">
+        <dt>CDN</dt><dd>A network of servers around the world that keeps copies of your files close to visitors.</dd>
+        <dt>Lazy loading</dt><dd>Loading images only when the visitor scrolls near them.</dd>
+        <dt>Caching</dt><dd>Letting the browser keep files so it does not download them again on the next visit.</dd>
+      </dl>
+    </section>
+
+    </main>
+    <footer>
+      Written by Razi Ammari &middot; December 2026
+      &middot; <a href="./">Part 1: Launching Your First Website</a>
+      &middot; <a href="hosting.html">Part 2: Cloud Hosting Explained</a>
+      &middot; <a href="https://razi-ammari.github.io">My portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
