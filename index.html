@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Razi Ammari | Cybersecurity & Cloud Security</title>
+  <meta name="description" content="Razi Ammari - cybersecurity and cloud security portfolio: SOC home lab, threat detection, bug bounty recon and cloud deployment.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111a2e;
+      --line: #1f2b45;
+      --text: #e5e9f0;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+    .tag { color: var(--accent); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { font-size: clamp(32px, 6vw, 48px); margin: 8px 0 12px; }
+    header p { color: var(--muted); max-width: 620px; }
+    .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px;
+      border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 600;
+    }
+    .btn.primary { background: var(--accent); color: var(--bg); }
+    section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 22px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #0e2a35; color: var(--accent); }
+    ul.skills { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    ul.skills li { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 15px; }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">Cybersecurity &middot; Cloud Security</div>
+      <h1>Razi Ammari</h1>
+      <p>I build and defend systems. My focus is security monitoring, threat detection and running applications safely in the cloud: from SOC home labs to deploying and hardening websites.</p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/Razi-Ammari">GitHub</a>
+        <a class="btn" href="mailto:raziammari800@gmail.com">Email me</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>SOC Home Lab</h3>
+          <p>A home Security Operations Center to collect Windows logs, detect simulated attacks and investigate alerts.</p>
+          <div class="chips"><span class="chip">Splunk</span><span class="chip">Sysmon</span><span class="chip">Detection</span></div>
+        </div>
+        <div class="card">
+          <h3>Bug Bounty Recon</h3>
+          <p>Reconnaissance and subdomain enumeration on public bug bounty programs, following each program's rules and scope.</p>
+          <div class="chips"><span class="chip">Kali Linux</span><span class="chip">Recon</span><span class="chip">HackerOne</span></div>
+        </div>
+        <div class="card">
+          <h3>Cloud Deployment</h3>
+          <p>This website: built from scratch and deployed on GitHub Pages with HTTPS, as part of my Cloud Security internship at NEXLEVR.</p>
+          <div class="chips"><span class="chip">GitHub Pages</span><span class="chip">HTTPS</span><span class="chip">DNS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>SIEM (Splunk)</li>
+        <li>Windows logging (Sysmon)</li>
+        <li>Threat detection</li>
+        <li>Linux &amp; Kali</li>
+        <li>Reconnaissance</li>
+        <li>Cloud hosting &amp; deployment</li>
+        <li>Git &amp; GitHub</li>
+        <li>Python</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Cloud Security Intern &middot; NEXLEVR</h3>
+          <p>Dec 2026 &middot; Remote. Deploying, optimising and securing websites in the cloud.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Razi Ammari &middot; Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
