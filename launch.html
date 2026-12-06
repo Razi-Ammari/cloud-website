@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Launch Checklist, Applied to a Live Site | Razi Ammari</title>
+  <meta name="description" content="A practical pre-launch checklist for small business websites (domain, SSL, backups, analytics, SEO, forms, mobile, speed), applied to a real site with results.">
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --line:#1f2b45; --text:#e5e9f0; --muted:#94a3b8; --accent:#22d3ee;
+            --pass:#22c55e; --fix:#38bdf8; --warn:#f59e0b; --na:#64748b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:clamp(28px,5.5vw,44px); line-height:1.15; margin:10px 0 14px; }
+    header p { color:var(--muted); max-width:720px; }
+    section { padding:40px 0; border-bottom:1px solid var(--line); }
+    h2 { font-size:22px; margin-bottom:8px; }
+    h3 { font-size:17px; margin:26px 0 10px; color:var(--text); }
+    .sub { color:var(--muted); margin-bottom:20px; }
+    p, li { color:var(--muted); }
+    b { color:var(--text); }
+    ul { padding-left:20px; } li { margin:6px 0; }
+    .tally { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+    .t { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .t .n { font-size:30px; font-weight:800; line-height:1.1; }
+    .t .l { font-size:14px; color:var(--muted); }
+    .n.pass { color:var(--pass); } .n.fix { color:var(--fix); } .n.warn { color:var(--warn); } .n.na { color:var(--na); }
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--text); font-weight:600; }
+    td { color:var(--muted); }
+    td:first-child { color:var(--text); width:30%; }
+    .s { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; color:#0b1120; white-space:nowrap; }
+    .s.pass { background:var(--pass); } .s.fix { background:var(--fix); } .s.warn { background:var(--warn); } .s.na { background:var(--na); color:#e5e9f0; }
+    .scroll { overflow-x:auto; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px; }
+    .card h4 { color:var(--text); font-size:16px; margin-bottom:4px; }
+    code { background:#0e2a35; color:var(--accent); padding:1px 6px; border-radius:4px; font-size:13.5px; }
+    a { color:var(--accent); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">Cloud Hosting Guide &middot; Part 5</div>
+      <h1>Website Launch Checklist, Applied to a Live Site</h1>
+      <p>A practical checklist to run before (and after) a small business website goes live, covering domain, SSL, backups, analytics, SEO basics, forms, mobile, speed and security. I applied it to my own live portfolio, <a href="https://razi-ammari.github.io">razi-ammari.github.io</a>, fixed what I could on the spot, and recorded the results.</p>
+    </header>
+    <main>
+
+    <section>
+      <h2>Results at a glance</h2>
+      <p class="sub">38 checks, run on 5 December 2026. "Fixed" means the check failed and I corrected it during the audit.</p>
+      <div class="tally">
+        <div class="t"><div class="n pass">27</div><div class="l">Pass</div></div>
+        <div class="t"><div class="n fix">4</div><div class="l">Fixed during the audit</div></div>
+        <div class="t"><div class="n warn">4</div><div class="l">Recommended / hosting limit</div></div>
+        <div class="t"><div class="n na">3</div><div class="l">Not applicable</div></div>
+      </div>
+      <p class="sub" style="margin-top:16px">Legend: <span class="s pass">Pass</span> <span class="s fix">Fixed</span> <span class="s warn">To do</span> <span class="s na">N/A</span></p>
+    </section>
+
+    <section>
+      <h2>The checklist and the results</h2>
+
+      <h3>1. Domain</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Site loads on a stable address</td><td>Open the URL from a phone and a computer</td><td><span class="s pass">Pass</span> razi-ammari.github.io</td></tr>
+        <tr><td>Domain registered in the owner's name, auto-renew on</td><td>Registrar account</td><td><span class="s na">N/A</span> Free github.io address, nothing to renew. A custom domain (e.g. a .dev or .com) would strengthen the personal brand.</td></tr>
+        <tr><td>www and non-www lead to one version</td><td>Visit both</td><td><span class="s na">N/A</span> Not used without a custom domain</td></tr>
+      </table></div>
+
+      <h3>2. SSL / HTTPS</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Valid certificate (padlock)</td><td>Click the padlock in the browser</td><td><span class="s pass">Pass</span> Issued and renewed automatically by GitHub Pages</td></tr>
+        <tr><td>HTTP redirects to HTTPS</td><td>Hosting settings, or open http://</td><td><span class="s pass">Pass</span> "Enforce HTTPS" is required for github.io domains</td></tr>
+        <tr><td>HSTS header</td><td>Browser DevTools &rarr; Network &rarr; response headers</td><td><span class="s pass">Pass</span> <code>Strict-Transport-Security</code> present</td></tr>
+        <tr><td>No mixed content</td><td>Lighthouse Best Practices</td><td><span class="s pass">Pass</span> All resources load over HTTPS (Best Practices 100)</td></tr>
+      </table></div>
+
+      <h3>3. Backups &amp; account security</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Source code in version control with history</td><td>Repository commit history</td><td><span class="s pass">Pass</span> Git repository with full history; any version can be restored</td></tr>
+        <tr><td>Automatic, repeatable deployment</td><td>CI/CD workflow</td><td><span class="s pass">Pass</span> GitHub Actions builds and deploys on every push</td></tr>
+        <tr><td>Original assets kept</td><td>Check the repository</td><td><span class="s pass">Pass</span> Full-size certificate files kept alongside the optimised versions</td></tr>
+        <tr><td>Second copy outside the host</td><td>Local clone or mirror</td><td><span class="s warn">To do</span> Keep a local clone or mirror to a second Git host, so the site survives an account problem</td></tr>
+        <tr><td>Two-factor authentication on the hosting account</td><td>Account security settings</td><td><span class="s pass">Pass</span> Enabled</td></tr>
+        <tr><td>No secrets in the repository</td><td>Search the code for keys, tokens and passwords</td><td><span class="s pass">Pass</span> None found</td></tr>
+      </table></div>
+
+      <h3>4. Analytics &amp; privacy</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Visitor analytics in place</td><td>Look for an analytics script</td><td><span class="s warn">To do</span> None yet. A cookie-free option (Cloudflare Web Analytics, GoatCounter or Plausible) gives visit counts without a consent banner; the site's configuration already has a slot for Cloudflare.</td></tr>
+        <tr><td>Search Console set up</td><td>Google Search Console</td><td><span class="s warn">To do</span> Free; shows search queries and indexing errors. Submit the existing sitemap.</td></tr>
+        <tr><td>Privacy notice / cookie banner if trackers are used</td><td>Check for cookies</td><td><span class="s na">N/A</span> No cookies or trackers, so no banner is needed</td></tr>
+      </table></div>
+
+      <h3>5. SEO basics</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Unique, descriptive title (under ~60 characters)</td><td>View page source</td><td><span class="s pass">Pass</span> 35 characters</td></tr>
+        <tr><td>Meta description (under ~160 characters)</td><td>View page source</td><td><span class="s fix">Fixed</span> Was 180 characters (cut off in Google); rewritten to 160</td></tr>
+        <tr><td>Exactly one H1, logical headings</td><td>Lighthouse / DevTools</td><td><span class="s pass">Pass</span></td></tr>
+        <tr><td>Page language declared</td><td><code>&lt;html lang&gt;</code></td><td><span class="s pass">Pass</span> <code>lang="en"</code></td></tr>
+        <tr><td>Canonical URL</td><td><code>&lt;link rel="canonical"&gt;</code></td><td><span class="s fix">Fixed</span> Was missing; added</td></tr>
+        <tr><td>robots.txt and sitemap.xml</td><td>Open /robots.txt and /sitemap.xml</td><td><span class="s pass">Pass</span> Both present; sitemap lists 241 pages and is referenced in robots.txt</td></tr>
+        <tr><td>Structured data</td><td>Schema.org markup</td><td><span class="s fix">Fixed</span> Added a Person profile (name, school, location, LinkedIn, GitHub) so search engines understand who the site is about</td></tr>
+        <tr><td>Social preview (Open Graph)</td><td>Share the link / check meta tags</td><td><span class="s pass">Pass</span> Added in Part 4</td></tr>
+        <tr><td>Custom 404 page</td><td>Open a URL that does not exist</td><td><span class="s pass">Pass</span> Returns a real 404 status with a branded page</td></tr>
+      </table></div>
+
+      <h3>6. Forms &amp; contact</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Visitors can contact the owner</td><td>Click every call to action</td><td><span class="s pass">Pass</span> "Message me on LinkedIn" and GitHub buttons work. No form, so no spam or data-handling risk.</td></tr>
+        <tr><td>Forms: labels, validation, spam protection, delivery test</td><td>Submit a test message</td><td><span class="s pass">Pass</span> No forms on the page (nothing to break); checklist kept for sites that have one</td></tr>
+      </table></div>
+
+      <h3>7. Mobile</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Viewport meta tag</td><td>View source</td><td><span class="s pass">Pass</span></td></tr>
+        <tr><td>Layout fits small screens, readable text, tap targets</td><td>Real phone + Lighthouse mobile</td><td><span class="s pass">Pass</span> Lighthouse mobile 100/100/100/100</td></tr>
+        <tr><td>Navigation usable on phones</td><td>Open the menu on a narrow screen</td><td><span class="s fix">Fixed</span> Below 600 px the section menu was hidden completely with no alternative. It now stays visible as a horizontally scrollable bar.</td></tr>
+      </table></div>
+
+      <h3>8. Speed</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>Lighthouse Performance 90+ on mobile</td><td>PageSpeed Insights</td><td><span class="s pass">Pass</span> 100; main content in 0.8 s on slow 4G</td></tr>
+        <tr><td>Images sized and compressed</td><td>Lighthouse image audits</td><td><span class="s pass">Pass</span> WebP, 640 px, &minus;84% (Part 4)</td></tr>
+        <tr><td>No render-blocking resources</td><td>Lighthouse insights</td><td><span class="s pass">Pass</span> None flagged</td></tr>
+        <tr><td>Long cache lifetimes for static files</td><td>Response headers</td><td><span class="s warn">Hosting limit</span> GitHub Pages fixes <code>max-age=600</code>; needs a CDN or a host with custom headers</td></tr>
+      </table></div>
+
+      <h3>9. Links, accessibility &amp; security headers</h3>
+      <div class="scroll"><table>
+        <tr><th>Check</th><th>How to check</th><th>Result</th></tr>
+        <tr><td>No broken internal links</td><td>Click every menu item</td><td><span class="s pass">Pass</span> 8/8 section links reach their target</td></tr>
+        <tr><td>No broken external links</td><td>Check each outgoing link</td><td><span class="s pass">Pass</span> All 9 GitHub repositories and the live demo respond</td></tr>
+        <tr><td>Accessibility</td><td>Lighthouse + keyboard test</td><td><span class="s pass">Pass</span> 100 after Part 4 fixes</td></tr>
+        <tr><td>Security headers (CSP, frame protection)</td><td>Response headers</td><td><span class="s pass">Pass</span> Low risk for a static page with no logins or forms; HSTS is on. A strict CSP or X-Frame-Options needs a host that supports custom headers.</td></tr>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>What I fixed during the audit</h2>
+      <div class="card"><h4>Meta description shortened</h4><p>180 &rarr; 160 characters, so Google shows it in full.</p></div>
+      <div class="card"><h4>Canonical URL added</h4><p><code>&lt;link rel="canonical" href="https://razi-ammari.github.io/"&gt;</code> tells search engines which address is the official one.</p></div>
+      <div class="card"><h4>Structured data added</h4><p>A small schema.org <code>Person</code> block links the site to the LinkedIn and GitHub profiles.</p></div>
+      <div class="card"><h4>Mobile navigation restored</h4><p>The menu was hidden on phones. It is now a scrollable row, tested at a 390 px screen width, with the desktop layout unchanged.</p></div>
+    </section>
+
+    <section>
+      <h2>Remaining recommendations</h2>
+      <ul>
+        <li><b>Backup:</b> keep a local clone of the repository (or mirror it to GitLab) and update it after changes.</li>
+        <li><b>Analytics:</b> turn on a cookie-free tool such as Cloudflare Web Analytics, and verify the site in Google Search Console.</li>
+        <li><b>Domain:</b> a custom domain would make the address easier to remember and enables caching and security headers through a CDN.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Reuse this checklist</h2>
+      <p>For any small business site, go through the nine sections in order before launch, then again one week after: domain, SSL, backups, analytics, SEO, forms, mobile, speed, and links/security. Most checks take under a minute with a browser, PageSpeed Insights and the hosting dashboard.</p>
+    </section>
+
+    </main>
+    <footer>
+      Written by Razi Ammari &middot; December 2026
+      &middot; <a href="./">Part 1</a>
+      &middot; <a href="hosting.html">Part 2</a>
+      &middot; <a href="speed.html">Part 3</a>
+      &middot; <a href="optimise.html">Part 4</a>
+      &middot; <a href="https://razi-ammari.github.io">My portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
