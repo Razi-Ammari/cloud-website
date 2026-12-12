@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deploying a Full-Stack App with a Tested Rollback Plan | Razi Ammari</title>
+  <meta name="description" content="How I deployed a Next.js booking app with a Neon Postgres database on Vercel for free: setup, environment variables, security, and a real rollback drill.">
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --line:#1f2b45; --text:#e5e9f0; --muted:#94a3b8; --accent:#22d3ee;
+            --pass:#22c55e; --fix:#38bdf8; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:clamp(28px,5.5vw,44px); line-height:1.15; margin:10px 0 14px; }
+    header p { color:var(--muted); max-width:740px; }
+    .links { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:600; font-size:14.5px; }
+    .btn.solid { background:var(--accent); color:#0b1120; }
+    section { padding:40px 0; border-bottom:1px solid var(--line); }
+    h2 { font-size:22px; margin-bottom:8px; }
+    h3 { font-size:17px; margin:26px 0 10px; color:var(--text); }
+    .sub { color:var(--muted); margin-bottom:20px; }
+    p, li { color:var(--muted); }
+    p + p { margin-top:10px; }
+    b { color:var(--text); }
+    ul, ol { padding-left:22px; } li { margin:6px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+    .card h4 { color:var(--text); font-size:16px; margin-bottom:4px; }
+    .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 4px; }
+    .flow span { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px; color:var(--text); }
+    .flow i { color:var(--accent); font-style:normal; }
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--text); font-weight:600; }
+    td { color:var(--muted); }
+    td:first-child { color:var(--text); }
+    .scroll { overflow-x:auto; }
+    .s { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; color:#0b1120; white-space:nowrap; }
+    .s.pass { background:var(--pass); } .s.fix { background:var(--fix); } .s.warn { background:var(--warn); } .s.bad { background:var(--bad); color:#fff; }
+    code { background:#0e2a35; color:var(--accent); padding:1px 6px; border-radius:4px; font-size:13.5px; }
+    pre { background:#0e1729; border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:10px 0; }
+    pre code { background:none; padding:0; color:#cbd5e1; font-size:13.5px; }
+    .note { border-left:3px solid var(--warn); background:var(--card); padding:12px 16px; border-radius:0 10px 10px 0; margin-top:14px; }
+    a { color:var(--accent); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">Cloud Hosting Guide &middot; Part 6</div>
+      <h1>Deploying a Full-Stack App with a Tested Rollback Plan</h1>
+      <p>A small booking app (form &rarr; server validation &rarr; Postgres database) deployed for free on Vercel with a Neon database. This page documents the setup, every environment variable, the security choices, and a real rollback drill I ran on the live app: a bad release went out, was rolled back in seconds, then fixed forward.</p>
+      <div class="links">
+        <a class="btn solid" href="https://secure-booking-mocha.vercel.app">Live app</a>
+        <a class="btn" href="https://github.com/Razi-Ammari/secure-booking">Source code</a>
+        <a class="btn" href="https://secure-booking-mocha.vercel.app/api/health">Health check</a>
+      </div>
+    </header>
+    <main>
+
+    <section>
+      <h2>What was built</h2>
+      <p class="sub">A visitor books a 30-minute session. The server validates the data and stores it in Postgres; an admin page lists bookings behind a secret key.</p>
+      <div class="flow">
+        <span>Browser form</span><i>&rarr;</i><span>Next.js Server Action (validation)</span><i>&rarr;</i><span>Neon Postgres</span><i>&rarr;</i><span>/admin (key-protected)</span>
+      </div>
+      <h3>Stack (all free tiers)</h3>
+      <div class="grid">
+        <div class="card"><h4>Next.js 16 (App Router)</h4><p>Pages, Server Actions for the form and admin login, and an <code>/api/health</code> route.</p></div>
+        <div class="card"><h4>Neon Postgres</h4><p>Serverless Postgres, created and connected from Vercel's integrations. Free plan, no card.</p></div>
+        <div class="card"><h4>Vercel (Hobby)</h4><p>Builds every push to <code>main</code>, serves over HTTPS, keeps each deployment for rollback.</p></div>
+        <div class="card"><h4>GitHub</h4><p>Source of truth. Every deployment maps to a commit, which makes rollbacks traceable.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Setup, step by step</h2>
+      <ol>
+        <li><b>Push the code to GitHub.</b> Public repo <code>Razi-Ammari/secure-booking</code>. Secrets are never committed: <code>.env</code> and <code>.env.local</code> are in <code>.gitignore</code>, and only <code>.env.example</code> (placeholders) is in the repo.</li>
+        <li><b>Create a Vercel account with "Continue with GitHub"</b> and link the Git provider. Then give the Vercel GitHub App access to <b>only the one repository</b> it needs (least privilege) instead of all repositories.</li>
+        <li><b>Import the repo.</b> Vercel detects Next.js automatically (root <code>./</code>, default build command). Add <code>ADMIN_KEY</code> as an environment variable before the first deploy.</li>
+        <li><b>Add the database.</b> In "Optional Integrations", add <b>Neon</b>: Free plan, region <b>Washington, D.C. (iad1)</b>, the same region where Vercel runs the functions, so database calls stay short. Extras I did not need (managed auth, realtime) were switched off.</li>
+        <li><b>Connect the database to the project.</b> Vercel injects the connection variables (including <code>DATABASE_URL</code>) as <b>Sensitive</b> values for Production and Preview. Nothing is copied by hand.</li>
+        <li><b>Deploy</b> (27 seconds), then verify: <code>/api/health</code> returned <code>{"status":"ok","commit":"3ac9af2","database":"ok"}</code> and a test booking was saved as booking #1.</li>
+      </ol>
+      <p>The table is created by the app on first use (<code>CREATE TABLE IF NOT EXISTS</code>), so there is no manual migration step for this small project.</p>
+    </section>
+
+    <section>
+      <h2>Environment variables</h2>
+      <p class="sub">Configuration lives in Vercel, not in the code. Changing a value requires a redeploy to take effect.</p>
+      <div class="scroll">
+      <table>
+        <tr><th>Variable</th><th>Set by</th><th>Purpose</th><th>Secret?</th></tr>
+        <tr><td><code>DATABASE_URL</code></td><td>Neon integration (automatic)</td><td>Postgres connection string used by <code>lib/db.js</code></td><td><span class="s bad">Yes</span> Sensitive</td></tr>
+        <tr><td><code>ADMIN_KEY</code></td><td>Me, in Project Settings</td><td>Password for <code>/admin</code>. Compared in constant time; the session cookie stores an HMAC of it, never the key itself</td><td><span class="s bad">Yes</span></td></tr>
+        <tr><td><code>NEXT_PUBLIC_APP_VERSION</code></td><td>Optional</td><td>Version label shown in the footer and in <code>/api/health</code> (defaults to 1.0.0)</td><td><span class="s pass">No</span> public</td></tr>
+        <tr><td><code>VERCEL_GIT_COMMIT_SHA</code></td><td>Vercel (system)</td><td>Commit of the running build, exposed (7 chars) by <code>/api/health</code> to confirm what is live</td><td><span class="s pass">No</span></td></tr>
+      </table>
+      </div>
+      <p style="margin-top:12px">Locally, copy <code>.env.example</code> to <code>.env.local</code> and fill in your own values. Anything prefixed <code>NEXT_PUBLIC_</code> is sent to the browser, so secrets never get that prefix.</p>
+    </section>
+
+    <section>
+      <h2>Security built in</h2>
+      <div class="grid">
+        <div class="card"><h4>Server-side validation</h4><p>Name, email, service list and date are checked on the server, not just in the browser. A hidden honeypot field silently drops basic bots.</p></div>
+        <div class="card"><h4>Parameterised SQL</h4><p>All queries use tagged templates from the Neon driver, so user input is never concatenated into SQL.</p></div>
+        <div class="card"><h4>Admin protection</h4><p>Constant-time key comparison, <code>httpOnly</code> + <code>Secure</code> + <code>SameSite=Strict</code> cookie scoped to <code>/admin</code>, 1-hour expiry, page marked <code>noindex</code>.</p></div>
+        <div class="card"><h4>Security headers</h4><p>HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, Referrer-Policy, Permissions-Policy; <code>X-Powered-By</code> removed.</p></div>
+        <div class="card"><h4>Least privilege</h4><p>Vercel's GitHub App can access only this repository; Neon extras that were not needed stay disabled.</p></div>
+        <div class="card"><h4>Health endpoint</h4><p><code>/api/health</code> reveals only status, version, short commit and whether the database answers. No connection details.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rolling back a bad update</h2>
+      <p class="sub">Every push creates an immutable deployment. Rolling back does not rebuild anything: Vercel simply points the production domain back to the previous deployment.</p>
+
+      <h3>The drill I ran on the live app (12 December 2026)</h3>
+      <div class="scroll">
+      <table>
+        <tr><th>Step</th><th>What happened</th><th>Live commit</th></tr>
+        <tr><td>1. Good release</td><td>First production deploy, health check OK, booking #1 saved</td><td><code>3ac9af2</code> <span class="s pass">OK</span></td></tr>
+        <tr><td>2. Bad release</td><td>Pushed "v1.1" changing the page headline. Vercel built and published it automatically</td><td><code>15875a7</code> <span class="s bad">Bad</span></td></tr>
+        <tr><td>3. Instant Rollback</td><td>Deployments &rarr; previous deployment &rarr; &hellip; &rarr; <b>Instant Rollback</b>, with a written reason. Domain switched back in seconds</td><td><code>3ac9af2</code> <span class="s pass">OK</span></td></tr>
+        <tr><td>4. Verify</td><td><code>/api/health</code> showed commit <code>3ac9af2</code> and <code>database: ok</code>; headline back to normal; existing bookings untouched</td><td><code>3ac9af2</code></td></tr>
+        <tr><td>5. Fix forward</td><td>Reverted the change in Git. Vercel built it but did <b>not</b> publish it (auto-publishing pauses after a rollback)</td><td><code>3ac9af2</code></td></tr>
+        <tr><td>6. Promote</td><td>Promoted the fixed deployment, which also ends the rollback state and re-enables automatic production deploys</td><td><code>38ad961</code> <span class="s pass">OK</span></td></tr>
+      </table>
+      </div>
+
+      <h3>Rollback runbook</h3>
+      <ol>
+        <li><b>Detect:</b> users report a problem, or <code>/api/health</code> returns <code>503</code> / an unexpected commit.</li>
+        <li><b>Roll back first, debug later:</b> Vercel &rarr; Project &rarr; <b>Deployments</b> &rarr; &hellip; on the last good one &rarr; <b>Instant Rollback</b>. Write the reason.</li>
+        <li><b>Verify:</b> open <code>/api/health</code> and check the commit matches the good deployment; test the booking form once.</li>
+        <li><b>Fix in Git:</b> <code>git revert &lt;bad-commit&gt;</code> and push (or fix the bug), so the repository matches what should be live.</li>
+        <li><b>Promote</b> the fixed deployment to restore normal automatic deploys.</li>
+        <li><b>Write it down:</b> what broke, how long, what will prevent it (for example, check the Preview URL before merging).</li>
+      </ol>
+      <pre><code># Fix forward from the command line
+git revert 15875a7        # creates a new commit undoing the bad one
+git push origin main      # Vercel builds it; promote it after the rollback</code></pre>
+
+      <div class="note">
+        <p><b>Limits to know.</b> On the free Hobby plan, Instant Rollback targets the <b>previous</b> production deployment; rolling back further needs Pro (or a redeploy of an older commit). A rollback restores <b>code only</b>: environment variable changes and database changes are not undone. For data, use Neon's branching / point-in-time restore within your plan's history window, and make schema changes backward-compatible so old code still works with the new database.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Lessons learned</h2>
+      <ul>
+        <li><b>"Repository couldn't be found"</b> on import meant Vercel was not linked to GitHub yet. Linking the Git provider (and granting the app access to that one repo) fixed it.</li>
+        <li><b>After a rollback, new pushes are not published automatically</b> until you promote one. That is a safety feature, but you have to know it exists.</li>
+        <li><b>Put the database in the same region as the functions</b> (here iad1) to keep each request fast.</li>
+        <li><b>A health endpoint that reports the commit</b> turns "is the rollback live?" into a 2-second check.</li>
+      </ul>
+    </section>
+
+    </main>
+    <footer>
+      Written by Razi Ammari &middot; December 2026
+      &middot; <a href="./">Part 1</a>
+      &middot; <a href="hosting.html">Part 2</a>
+      &middot; <a href="speed.html">Part 3</a>
+      &middot; <a href="optimise.html">Part 4</a>
+      &middot; <a href="launch.html">Part 5</a>
+      &middot; <a href="https://razi-ammari.github.io">My portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
