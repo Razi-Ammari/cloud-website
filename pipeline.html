@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatic Deploys, Encrypted Backups and Uptime Alerts for Free | Razi Ammari</title>
+  <meta name="description" content="A free pipeline for a Next.js + Postgres app: automatic deploys from GitHub, a CI build check, nightly encrypted database backups with a restore test, and uptime alerts.">
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --line:#1f2b45; --text:#e5e9f0; --muted:#94a3b8; --accent:#22d3ee;
+            --pass:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:clamp(28px,5.5vw,44px); line-height:1.15; margin:10px 0 14px; }
+    header p { color:var(--muted); max-width:740px; }
+    .links { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:600; font-size:14.5px; }
+    .btn.solid { background:var(--accent); color:#0b1120; }
+    section { padding:40px 0; border-bottom:1px solid var(--line); }
+    h2 { font-size:22px; margin-bottom:8px; }
+    h3 { font-size:17px; margin:26px 0 10px; }
+    .sub { color:var(--muted); margin-bottom:20px; }
+    p, li { color:var(--muted); }
+    p + p { margin-top:10px; }
+    b { color:var(--text); }
+    ul, ol { padding-left:22px; } li { margin:6px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+    .card h4 { color:var(--text); font-size:16px; margin-bottom:4px; }
+    .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 4px; }
+    .flow span { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px; color:var(--text); }
+    .flow i { color:var(--accent); font-style:normal; }
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--text); font-weight:600; }
+    td { color:var(--muted); }
+    td:first-child { color:var(--text); }
+    .scroll { overflow-x:auto; }
+    .s { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; color:#0b1120; white-space:nowrap; }
+    .s.pass { background:var(--pass); } .s.bad { background:var(--bad); color:#fff; }
+    code { background:#0e2a35; color:var(--accent); padding:1px 6px; border-radius:4px; font-size:13.5px; }
+    pre { background:#0e1729; border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:10px 0; }
+    pre code { background:none; padding:0; color:#cbd5e1; font-size:13.5px; }
+    .note { border-left:3px solid var(--warn); background:var(--card); padding:12px 16px; border-radius:0 10px 10px 0; margin-top:14px; }
+    a { color:var(--accent); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">Cloud Hosting Guide &middot; Part 8</div>
+      <h1>Automatic Deploys, Encrypted Backups and Uptime Alerts for Free</h1>
+      <p>A pipeline that ships safely for the booking app from <a href="deploy.html">Part 6</a>: every push is built and deployed automatically, the database is backed up every night (encrypted, and restore-tested on every run), and an alert email goes out if the site or database goes down. Everything runs on free tiers: Vercel Hobby and GitHub Actions on a public repository.</p>
+      <div class="links">
+        <a class="btn solid" href="https://github.com/Razi-Ammari/secure-booking/actions">Live pipeline (GitHub Actions)</a>
+        <a class="btn" href="https://github.com/Razi-Ammari/secure-booking/tree/main/.github/workflows">Workflow files</a>
+        <a class="btn" href="https://secure-booking-mocha.vercel.app">Live app</a>
+      </div>
+    </header>
+    <main>
+
+    <section>
+      <h2>How it fits together</h2>
+      <div class="flow">
+        <span>git push to main</span><i>&rarr;</i><span>CI: install + build</span><i>+</i><span>Vercel: build + deploy</span><i>&rarr;</i><span>Live app</span>
+      </div>
+      <div class="flow">
+        <span>Every night 02:30 UTC</span><i>&rarr;</i><span>pg_dump</span><i>&rarr;</i><span>restore test</span><i>&rarr;</i><span>gzip + AES-256</span><i>&rarr;</i><span>kept 14 days</span>
+      </div>
+      <div class="flow">
+        <span>Every 15 minutes</span><i>&rarr;</i><span>GET /api/health</span><i>&rarr;</i><span>3 tries</span><i>&rarr;</i><span>fail = email alert</span>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <div class="card"><h4>1. Automatic deploys</h4><p>Vercel's GitHub integration deploys every push to <code>main</code>. A separate CI workflow builds the app too, so a broken change shows a red check on the commit.</p></div>
+        <div class="card"><h4>2. Scheduled backups</h4><p>A nightly GitHub Actions job dumps the Neon database, proves the dump restores, encrypts it and stores it as a 14-day artifact.</p></div>
+        <div class="card"><h4>3. Uptime alerts</h4><p>A job calls <code>/api/health</code> every 15 minutes. If the site or the database fails three times in a row, the run fails and GitHub emails the owner.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Automatic deploys</h2>
+      <p><b>Deploy:</b> the Vercel project is linked to <code>Razi-Ammari/secure-booking</code>. Each push to <code>main</code> builds and goes live with no manual step (for example, commit <code>75a1cc7</code> went to production on its own). Other branches and pull requests get a private Preview URL. Bad releases are undone with Instant Rollback, as tested in Part 6.</p>
+      <p><b>Check:</b> <code>.github/workflows/ci.yml</code> runs on every push and pull request.</p>
+      <pre><code>on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read          # read-only token
+jobs:
+  build:
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run build</code></pre>
+    </section>
+
+    <section>
+      <h2>2. Nightly encrypted backups, restore-tested</h2>
+      <p class="sub"><code>.github/workflows/backup.yml</code>, every day at 02:30 UTC, plus a "Run workflow" button for manual backups.</p>
+      <ol>
+        <li><b>Dump:</b> <code>pg_dump</code> (Postgres 18 client in a container) exports the whole Neon database. The job stops if the <code>bookings</code> table is missing from the file.</li>
+        <li><b>Restore test:</b> the dump is loaded into a fresh, throwaway Postgres container and the bookings are counted. A backup that has never been restored is only a hope; this one is proven every night.</li>
+        <li><b>Encrypt:</b> the file is compressed and encrypted with <b>AES-256</b> (GnuPG, passphrase from a secret); the plain copy is shredded.</li>
+        <li><b>Keep:</b> the encrypted file is uploaded as a workflow artifact and deleted automatically after <b>14 days</b>.</li>
+      </ol>
+      <h3>Secrets (never in the code)</h3>
+      <div class="scroll"><table>
+        <tr><th>Secret</th><th>Where it lives</th><th>Purpose</th></tr>
+        <tr><td><code>DATABASE_URL</code></td><td>GitHub &rarr; Settings &rarr; Secrets and variables &rarr; Actions</td><td>Connection string copied from Vercel &rarr; Storage &rarr; Neon. Read by <code>pg_dump</code> only</td></tr>
+        <tr><td><code>BACKUP_PASSPHRASE</code></td><td>Same place, and in the owner's password manager</td><td>Encrypts every backup. Without it the files cannot be opened, so it is stored outside GitHub as well</td></tr>
+      </table></div>
+      <p style="margin-top:12px">Encryption matters here because the repository is public: artifacts of public repositories can be downloaded by other GitHub users, and the bookings table holds customers' names and emails.</p>
+
+      <h3>How to restore</h3>
+      <ol>
+        <li>GitHub &rarr; Actions &rarr; <b>Database backup</b> &rarr; pick a run &rarr; download the artifact and unzip it.</li>
+        <li>Decrypt and load it (into a new Neon branch first, to check it before touching production):</li>
+      </ol>
+      <pre><code>gpg --decrypt booking-db-2026-12-12T2132Z.sql.gz.gpg | gunzip &gt; backup.sql
+psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -f backup.sql</code></pre>
+      <p>For "undo the last hour" situations, Neon's own point-in-time restore is faster; these nightly files are the independent copy, stored outside the database provider.</p>
+    </section>
+
+    <section>
+      <h2>3. Uptime alerts</h2>
+      <p><code>.github/workflows/uptime.yml</code> runs every 15 minutes. It calls <code>/api/health</code>, which only answers <code>"status":"ok"</code> when the app runs <b>and</b> the database answers. It retries three times, 20 seconds apart, so a single slow request does not cause a false alarm. If all three fail, the run fails and GitHub notifies the account that owns the workflow, on GitHub and by email (Settings &rarr; Notifications &rarr; Actions: "Failed workflows only"). The email goes to the account's default notification address, so that address must be one that is actually read.</p>
+      <p>To test the alarm on demand, "Run workflow" accepts another URL. Pointing it at a page that does not exist simulates an outage.</p>
+    </section>
+
+    <section>
+      <h2>Proof: test runs on 12 December 2026</h2>
+      <div class="scroll"><table>
+        <tr><th>Test</th><th>What happened</th><th>Result</th></tr>
+        <tr><td>CI on push</td><td>Built the app for each new commit (runs #1 to #4)</td><td><span class="s pass">Passed</span></td></tr>
+        <tr><td>Automatic deploy</td><td>Commit <code>75a1cc7</code> went to production on Vercel without any click</td><td><span class="s pass">Live</span></td></tr>
+        <tr><td>Backup #1 (manual)</td><td>Dump, restore test (1 booking restored), AES-256 encryption, 1.17 KB artifact kept 14 days</td><td><span class="s pass">Passed</span> 29 s</td></tr>
+        <tr><td>Uptime check (real URL)</td><td><code>{"status":"ok","database":"ok"}</code></td><td><span class="s pass">Up</span></td></tr>
+        <tr><td>Uptime check (simulated outage)</td><td>Checked <code>/api/outage-test</code>, three attempts failed (1 min 7 s), run marked failed; "Uptime check workflow run failed" arrived in the GitHub notifications inbox and by email</td><td><span class="s bad">Down</span> as expected</td></tr>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Limits and next steps</h2>
+      <ul>
+        <li><b>Schedules can run late:</b> GitHub may delay scheduled jobs by several minutes when busy, so this is a free early warning, not a 1-minute SLA. A dedicated monitor (UptimeRobot, Better Stack) is the upgrade.</li>
+        <li><b>60-day rule:</b> GitHub pauses scheduled workflows in public repositories after 60 days without commits. Any commit, or re-enabling the workflow in the Actions tab, restarts them.</li>
+        <li><b>14 days of history:</b> for longer retention, also copy the encrypted file to object storage (for example Cloudflare R2 with a lifecycle rule).</li>
+        <li><b>Hardening ideas:</b> pin actions to commit SHAs, require the CI check before merging (branch protection), and use a read-only database role for backups.</li>
+      </ul>
+    </section>
+
+    </main>
+    <footer>
+      Written by Razi Ammari &middot; December 2026
+      &middot; <a href="./">Part 1</a>
+      &middot; <a href="hosting.html">Part 2</a>
+      &middot; <a href="speed.html">Part 3</a>
+      &middot; <a href="optimise.html">Part 4</a>
+      &middot; <a href="launch.html">Part 5</a>
+      &middot; <a href="deploy.html">Part 6</a>
+      &middot; <a href="plan.html">Part 7</a>
+      &middot; <a href="https://razi-ammari.github.io">My portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
