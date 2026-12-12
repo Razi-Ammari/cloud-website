@@ -1,0 +1,33 @@
+Option,Component,Service,Pricing basis,USD per month
+A Free-tier launch,Website + app,Vercel Hobby,Free plan (non-commercial use only),0.00
+A Free-tier launch,Database,Neon Free,"Free plan: 1 GB storage, 100 CU-hours per project",0.00
+A Free-tier launch,File storage,Cloudflare R2,"10 GB-month free, no egress fees",0.00
+A Free-tier launch,App email,Resend Free,"3,000 emails/month, max 100/day",0.00
+A Free-tier launch,Team email,Zoho Mail Lite,$1/user/month (annual) x 4,4.00
+A Free-tier launch,Domain,Cloudflare Registrar,".com at cost, $10.46/year",0.87
+B Managed serverless (recommended),Website + app,Vercel Pro,"$20 platform fee, 1 seat, includes $20 usage credit",20.00
+B Managed serverless (recommended),Database,Neon Launch,90 CU-h x $0.106 + 1 GB x $0.35,9.89
+B Managed serverless (recommended),File storage,Cloudflare R2,5 GB inside 10 GB free tier; then $0.015/GB-month,0.00
+B Managed serverless (recommended),App email,Resend Free,"2,500/month fits free tier; Pro $20 for 50,000",0.00
+B Managed serverless (recommended),Team email,Google Workspace Business Starter,$7/user/month (annual) x 4,28.00
+B Managed serverless (recommended),Domain,Cloudflare Registrar,".com at cost, $10.46/year",0.87
+C AWS Lightsail,Website + app,Lightsail Linux instance,$12 bundle with public IPv4,12.00
+C AWS Lightsail,Database,Lightsail managed database,$15 database bundle,15.00
+C AWS Lightsail,File storage,Lightsail object storage,"$1 bundle: 5 GB storage, 25 GB transfer",1.00
+C AWS Lightsail,App email,Amazon SES,"~$0.10 per 1,000 x 2,500",0.25
+C AWS Lightsail,Team email,Google Workspace Business Starter,$7/user/month x 4,28.00
+C AWS Lightsail,Domain,Cloudflare Registrar,.com at cost,0.87
+D Self-managed VPS,App + database,Hetzner CX23,EUR 5.49/month at 1.16 USD/EUR,6.37
+D Self-managed VPS,Server backups,Hetzner backups,~20% of server price,1.27
+D Self-managed VPS,File storage,Cloudflare R2,Inside free tier,0.00
+D Self-managed VPS,App email,Resend Free,Inside free tier,0.00
+D Self-managed VPS,Team email,Zoho Mail Lite,$1/user/month x 4,4.00
+D Self-managed VPS,Domain,Cloudflare Registrar,.com at cost,0.87
+
+A Free-tier launch,TOTAL,,,4.87
+B Managed serverless (recommended),TOTAL,,,58.76
+C AWS Lightsail,TOTAL,,,57.12
+D Self-managed VPS,TOTAL,,,12.51
+
+Assumptions,"4 staff mailboxes; ~10,000 visits/month; ~1,500 bookings/month; DB ~1 GB busy ~12 h/day; 5 GB files; ~2,500 app emails/month; 1 .com domain",,,
+Prices,"List prices in USD excluding VAT, checked 12 December 2026",,,
