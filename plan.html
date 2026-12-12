@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hosting and Infrastructure Plan for a Startup, with Costs | Razi Ammari</title>
+  <meta name="description" content="A costed hosting plan for a small booking startup: four options for website, app, database, file storage and email, monthly costs, risks and a clear recommendation.">
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --line:#1f2b45; --text:#e5e9f0; --muted:#94a3b8; --accent:#22d3ee;
+            --pass:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:clamp(28px,5.5vw,44px); line-height:1.15; margin:10px 0 14px; }
+    header p { color:var(--muted); max-width:740px; }
+    section { padding:40px 0; border-bottom:1px solid var(--line); }
+    h2 { font-size:22px; margin-bottom:8px; }
+    h3 { font-size:17px; margin:26px 0 10px; }
+    .sub { color:var(--muted); margin-bottom:20px; }
+    p, li { color:var(--muted); }
+    b { color:var(--text); }
+    ul, ol { padding-left:22px; } li { margin:6px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+    .card h4 { color:var(--text); font-size:16px; margin-bottom:4px; }
+    .card .n { font-size:28px; font-weight:800; color:var(--text); line-height:1.2; }
+    .card.rec { border-color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--text); font-weight:600; }
+    td { color:var(--muted); }
+    td:first-child { color:var(--text); }
+    td.num, th.num { text-align:right; white-space:nowrap; }
+    tr.total td { color:var(--text); font-weight:700; border-top:2px solid var(--line); }
+    .scroll { overflow-x:auto; }
+    .s { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; color:#0b1120; white-space:nowrap; }
+    .s.low { background:var(--pass); } .s.med { background:var(--warn); } .s.high { background:var(--bad); color:#fff; }
+    .note { border-left:3px solid var(--warn); background:var(--card); padding:12px 16px; border-radius:0 10px 10px 0; margin-top:14px; }
+    .rec-box { border:1px solid var(--accent); background:#0e2a35; border-radius:12px; padding:18px 20px; }
+    .rec-box p { color:var(--text); }
+    code { background:#0e2a35; color:var(--accent); padding:1px 6px; border-radius:4px; font-size:13.5px; }
+    a { color:var(--accent); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">Cloud Hosting Guide &middot; Part 7</div>
+      <h1>Hosting and Infrastructure Plan for a Startup, with Costs</h1>
+      <p>A costed plan for <b>SlotWise</b>, a mock startup selling online appointment booking to small clinics and salons. It compares four ways to host the website, app, database, file storage and email, prices each one with published rates, weighs the risks, and ends with a recommendation. The app side is the same stack I deployed and tested in <a href="deploy.html">Part 6</a>.</p>
+      <p style="margin-top:10px">Prices are list prices in USD, excluding VAT, checked on 12 December 2026. Spreadsheet version: <a href="hosting-costs.csv">hosting-costs.csv</a>.</p>
+    </header>
+    <main>
+
+    <section>
+      <h2>The startup and its needs</h2>
+      <p class="sub">Year-one assumptions. Every cost below is calculated from these numbers.</p>
+      <div class="scroll">
+      <table>
+        <tr><th>Need</th><th>What SlotWise requires</th><th>Assumed volume (launch)</th></tr>
+        <tr><td>Website</td><td>Marketing pages, pricing, sign-up, fast and indexable</td><td>~10,000 visits / month</td></tr>
+        <tr><td>App</td><td>Next.js booking app with server-side logic and an admin area</td><td>~1,500 bookings / month</td></tr>
+        <tr><td>Database</td><td>Managed Postgres with backups and point-in-time restore</td><td>~1 GB data, busy ~12 h / day</td></tr>
+        <tr><td>File storage</td><td>Clinic logos, staff photos, exported PDFs</td><td>~5 GB</td></tr>
+        <tr><td>Email (team)</td><td>Mailboxes on the company domain</td><td>4 people</td></tr>
+        <tr><td>Email (app)</td><td>Booking confirmations and reminders</td><td>~2,500 emails / month</td></tr>
+        <tr><td>Domain &amp; DNS</td><td>One .com domain, HTTPS everywhere</td><td>1 domain</td></tr>
+      </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Four options at a glance</h2>
+      <p class="sub">Estimated monthly cost at launch volume.</p>
+      <div class="grid">
+        <div class="card"><h4>A. Free-tier launch</h4><div class="n">$4.87</div><p>Vercel Hobby, Neon Free, R2 free tier, Resend free, Zoho Mail Lite.</p></div>
+        <div class="card rec"><h4>B. Managed serverless &#9733;</h4><div class="n">$58.76</div><p>Vercel Pro, Neon Launch, Cloudflare R2, Resend, Google Workspace.</p></div>
+        <div class="card"><h4>C. AWS Lightsail</h4><div class="n">$57.12</div><p>Lightsail server + managed database + object storage, SES, Google Workspace.</p></div>
+        <div class="card"><h4>D. Self-managed VPS</h4><div class="n">$12.51</div><p>One Hetzner CX23 running app and Postgres, R2, Resend, Zoho Mail Lite.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Costed options</h2>
+
+      <h3>Option A: Free-tier launch ($4.87 / month)</h3>
+      <div class="scroll"><table>
+        <tr><th>Component</th><th>Service</th><th>Pricing basis</th><th class="num">$/month</th></tr>
+        <tr><td>Website + app</td><td>Vercel Hobby</td><td>Free plan</td><td class="num">0.00</td></tr>
+        <tr><td>Database</td><td>Neon Free</td><td>Free plan (1 GB storage, 100 CU-hours per project)</td><td class="num">0.00</td></tr>
+        <tr><td>File storage</td><td>Cloudflare R2</td><td>10 GB-month free, no egress fees</td><td class="num">0.00</td></tr>
+        <tr><td>App email</td><td>Resend Free</td><td>3,000 emails / month, max 100 / day</td><td class="num">0.00</td></tr>
+        <tr><td>Team email</td><td>Zoho Mail Lite</td><td>$1 / user / month (annual) &times; 4</td><td class="num">4.00</td></tr>
+        <tr><td>Domain</td><td>Cloudflare Registrar</td><td>.com at cost, $10.46 / year</td><td class="num">0.87</td></tr>
+        <tr class="total"><td>Total</td><td></td><td></td><td class="num">4.87</td></tr>
+      </table></div>
+      <p style="margin-top:10px"><b>Catch:</b> Vercel's Hobby plan is for personal, non-commercial projects, so a paying startup cannot run production on it. Free database and email tiers also have hard limits with no support. This is fine for a prototype or a demo, not for paying customers.</p>
+
+      <h3>Option B: Managed serverless ($58.76 / month) &mdash; recommended</h3>
+      <div class="scroll"><table>
+        <tr><th>Component</th><th>Service</th><th>Pricing basis</th><th class="num">$/month</th></tr>
+        <tr><td>Website + app</td><td>Vercel Pro</td><td>$20 platform fee, 1 deploying seat, includes $20 usage credit</td><td class="num">20.00</td></tr>
+        <tr><td>Database</td><td>Neon Launch</td><td>0.25 CU &times; 12 h &times; 30 days = 90 CU-h &times; $0.106, plus 1 GB &times; $0.35</td><td class="num">9.89</td></tr>
+        <tr><td>File storage</td><td>Cloudflare R2</td><td>5 GB is inside the 10 GB free tier; then $0.015 / GB-month</td><td class="num">0.00</td></tr>
+        <tr><td>App email</td><td>Resend Free</td><td>2,500 / month fits the free tier; Pro is $20 for 50,000</td><td class="num">0.00</td></tr>
+        <tr><td>Team email</td><td>Google Workspace Business Starter</td><td>$7 / user / month (annual) &times; 4</td><td class="num">28.00</td></tr>
+        <tr><td>Domain</td><td>Cloudflare Registrar</td><td>.com at cost, $10.46 / year</td><td class="num">0.87</td></tr>
+        <tr class="total"><td>Total</td><td></td><td></td><td class="num">58.76</td></tr>
+      </table></div>
+      <p style="margin-top:10px"><b>Budget variant:</b> use Zoho Mail Lite instead of Google Workspace and the total drops to <b>$34.76 / month</b>, at the cost of fewer office tools and less mailbox storage.</p>
+
+      <h3>Option C: AWS Lightsail ($57.12 / month)</h3>
+      <div class="scroll"><table>
+        <tr><th>Component</th><th>Service</th><th>Pricing basis</th><th class="num">$/month</th></tr>
+        <tr><td>Website + app</td><td>Lightsail Linux instance</td><td>$12 bundle with public IPv4</td><td class="num">12.00</td></tr>
+        <tr><td>Database</td><td>Lightsail managed database</td><td>$15 database bundle</td><td class="num">15.00</td></tr>
+        <tr><td>File storage</td><td>Lightsail object storage</td><td>$1 bundle (5 GB storage, 25 GB transfer)</td><td class="num">1.00</td></tr>
+        <tr><td>App email</td><td>Amazon SES</td><td>About $0.10 per 1,000 emails &times; 2,500</td><td class="num">0.25</td></tr>
+        <tr><td>Team email</td><td>Google Workspace Business Starter</td><td>$7 / user / month &times; 4</td><td class="num">28.00</td></tr>
+        <tr><td>Domain</td><td>Cloudflare Registrar</td><td>.com at cost</td><td class="num">0.87</td></tr>
+        <tr class="total"><td>Total</td><td></td><td></td><td class="num">57.12</td></tr>
+      </table></div>
+      <p style="margin-top:10px">Similar price to B, but the team must patch the operating system, configure Node, HTTPS and deployments themselves, and there are no automatic preview deployments or one-click rollbacks.</p>
+
+      <h3>Option D: Self-managed VPS ($12.51 / month)</h3>
+      <div class="scroll"><table>
+        <tr><th>Component</th><th>Service</th><th>Pricing basis</th><th class="num">$/month</th></tr>
+        <tr><td>App + database</td><td>Hetzner CX23 (2 vCPU, 4 GB)</td><td>&euro;5.49 / month &asymp; $6.37</td><td class="num">6.37</td></tr>
+        <tr><td>Server backups</td><td>Hetzner backups</td><td>About 20% of the server price</td><td class="num">1.27</td></tr>
+        <tr><td>File storage</td><td>Cloudflare R2</td><td>Inside the free tier</td><td class="num">0.00</td></tr>
+        <tr><td>App email</td><td>Resend Free</td><td>Inside the free tier</td><td class="num">0.00</td></tr>
+        <tr><td>Team email</td><td>Zoho Mail Lite</td><td>$1 / user / month &times; 4</td><td class="num">4.00</td></tr>
+        <tr><td>Domain</td><td>Cloudflare Registrar</td><td>.com at cost</td><td class="num">0.87</td></tr>
+        <tr class="total"><td>Total</td><td></td><td></td><td class="num">12.51</td></tr>
+      </table></div>
+      <p style="margin-top:10px">Cheapest paid option, but everything runs on one machine that the team must secure, update and monitor. Hetzner raised cloud prices twice in 2026, and its cheapest plans have at times been unavailable to order.</p>
+    </section>
+
+    <section>
+      <h2>Risks</h2>
+      <div class="scroll"><table>
+        <tr><th>Risk</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Mitigation in the recommended setup</th></tr>
+        <tr><td>Terms / licence (commercial use)</td><td><span class="s high">High</span></td><td><span class="s low">Low</span></td><td><span class="s low">Low</span></td><td><span class="s low">Low</span></td><td>Pay for Vercel Pro from the first paying customer</td></tr>
+        <tr><td>Downtime / single point of failure</td><td><span class="s med">Med</span></td><td><span class="s low">Low</span></td><td><span class="s med">Med</span></td><td><span class="s high">High</span></td><td>Managed, multi-server platforms; health check + uptime monitor</td></tr>
+        <tr><td>Data loss</td><td><span class="s med">Med</span></td><td><span class="s low">Low</span></td><td><span class="s low">Low</span></td><td><span class="s high">High</span></td><td>Neon point-in-time restore + a weekly <code>pg_dump</code> copied to R2</td></tr>
+        <tr><td>Security patching effort</td><td><span class="s low">Low</span></td><td><span class="s low">Low</span></td><td><span class="s med">Med</span></td><td><span class="s high">High</span></td><td>No servers to patch; MFA on every account; least-privilege access</td></tr>
+        <tr><td>Surprise bills (usage pricing)</td><td><span class="s low">Low</span></td><td><span class="s med">Med</span></td><td><span class="s low">Low</span></td><td><span class="s low">Low</span></td><td>Spend alerts in Vercel and Neon; review usage monthly</td></tr>
+        <tr><td>Vendor lock-in</td><td><span class="s med">Med</span></td><td><span class="s med">Med</span></td><td><span class="s med">Med</span></td><td><span class="s low">Low</span></td><td>Standard Postgres, S3-compatible storage and plain Next.js keep migration possible</td></tr>
+        <tr><td>Price changes</td><td><span class="s med">Med</span></td><td><span class="s med">Med</span></td><td><span class="s low">Low</span></td><td><span class="s high">High</span></td><td>Re-check prices every quarter; avoid long commitments in year one</td></tr>
+        <tr><td>Email deliverability</td><td><span class="s med">Med</span></td><td><span class="s low">Low</span></td><td><span class="s low">Low</span></td><td><span class="s med">Med</span></td><td>SPF, DKIM and DMARC records on the domain from day one</td></tr>
+      </table></div>
+      <div class="note"><p><b>Compliance:</b> SlotWise stores customers' names, emails and appointment details. Whatever the option, choose a database region deliberately, document it, sign each provider's data processing terms, and follow the data protection law of the countries served (for example Tunisia's Organic Law 2004-63, and GDPR for EU clients).</p></div>
+    </section>
+
+    <section>
+      <h2>Recommendation</h2>
+      <div class="rec-box">
+        <p><b>Choose Option B (managed serverless) for about $59 per month, or $35 with the budget email variant.</b> It is allowed for commercial use, has no servers to patch, includes automatic HTTPS, preview deployments and one-click rollbacks (tested in Part 6), and its database supports point-in-time restore within the plan's history window. It costs about the same as AWS Lightsail while needing far less operations work, which matters most for a four-person team with no dedicated DevOps engineer.</p>
+      </div>
+      <h3>Rollout</h3>
+      <ol>
+        <li><b>Prototype (now):</b> Option A for demos and pilot clinics, no paying users.</li>
+        <li><b>Launch (first paying customer):</b> upgrade to Vercel Pro and Neon Launch. Same code, same connection strings, no migration.</li>
+        <li><b>Day one hardening:</b> MFA on GitHub, Vercel, Neon, Cloudflare and email; spend alerts; SPF/DKIM/DMARC; uptime monitor on <code>/api/health</code>; weekly database export to R2.</li>
+        <li><b>Review every quarter:</b> actual usage against this plan, provider prices, and the triggers below.</li>
+      </ol>
+      <h3>When to revisit the choice</h3>
+      <ul>
+        <li>Transactional email above 100 per day on some days &rarr; move to Resend Pro ($20 / month for 50,000).</li>
+        <li>Database busy around the clock &rarr; plan for about $40 / month on Neon (0.5 CU always on, 5 GB).</li>
+        <li>At roughly ten times launch volume (6 staff, 50 GB of files), Option B is estimated at <b>$123.91 / month</b>. If the bill grows well past that, compare a reserved AWS setup.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Method and sources</h2>
+      <p>Costs use each provider's published list prices (Vercel, Neon, Cloudflare R2 and Registrar, Resend, Google Workspace, Zoho Mail, AWS Lightsail and SES, Hetzner), checked on 12 December 2026, excluding VAT. Euro prices use 1 EUR &asymp; 1.16 USD. Usage-based lines are estimates from the assumptions above; the CSV file contains every line item so the numbers can be changed and recalculated.</p>
+    </section>
+
+    </main>
+    <footer>
+      Written by Razi Ammari &middot; December 2026
+      &middot; <a href="./">Part 1</a>
+      &middot; <a href="hosting.html">Part 2</a>
+      &middot; <a href="speed.html">Part 3</a>
+      &middot; <a href="optimise.html">Part 4</a>
+      &middot; <a href="launch.html">Part 5</a>
+      &middot; <a href="deploy.html">Part 6</a>
+      &middot; <a href="https://razi-ammari.github.io">My portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
